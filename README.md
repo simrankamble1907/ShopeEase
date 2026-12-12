@@ -1,16 +1,132 @@
-# React + Vite
+# 🛍️ ShopeEase – Product Grid Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+ShopeEase is a responsive e-commerce frontend application developed using React and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application displays mock products and allows users to search, filter, sort products by price, and add products to a shopping cart.
 
-## React Compiler
+This project was developed as part of the FE-044 Frontend Development Individual Assignment.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Technologies Used
 
-## Expanding the ESLint configuration
+- React.js
+- JavaScript (JSX)
+- CSS3
+- Vite
+- Git and GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Features
+
+- **Product Display:** Displays products using reusable product cards.
+- **Search Products:** Search products by their names.
+- **Category Filter:** Filter products according to their categories.
+- **Price Sorting:** Sort products from low to high and high to low.
+- **Shopping Cart:** Add products, update quantities, and remove items.
+- **Loading State:** Displays a loading message while products are loading.
+- **Error State:** Displays an error message when an error occurs.
+- **Empty State:** Displays a message when no matching products are found.
+- **Invalid Data Handling:** Handles invalid product data.
+- **Responsive Design:** Provides a layout suitable for different screen sizes.
+
+## 📁 Project Structure
+
+```text
+ShopeEase/
+│
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── ProductCard.jsx
+│   │   ├── ProductGrid.jsx
+│   │   ├── Cart.jsx
+│   │   └── Footer.jsx
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   └── index.css
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## 🧩 Reusable ProductGrid Component
+
+The ProductGrid component is designed to be reusable.
+
+### Component Props
+
+| Prop | Type | Description |
+|---|---|---|
+| products | Array | List of product objects |
+| onAddToCart | Function | Handles adding products to the cart |
+| isLoading | Boolean | Controls the loading state |
+| error | String or null | Displays an error message |
+
+### Product Data Structure
+
+Each product contains:
+
+- id
+- name
+- category
+- price
+- rating
+- image
+
+### Integration Example
+
+```jsx
+<ProductGrid
+  products={products}
+  onAddToCart={addToCart}
+/>
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/simrankamble1907/ShopeEase.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd ShopeEase
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 🧪 Testing
+
+The following product-grid interactions were checked:
+
+- Searching for a product.
+- Filtering products by category.
+- Sorting products by price.
+- Displaying an empty state for unmatched searches.
+
+Loading, error, and invalid-data handling are included in the component.
+
+## 🎯 Project Objective
+
+The objective of this project is to demonstrate frontend development skills, React component

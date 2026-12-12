@@ -3,10 +3,11 @@ import { useState } from "react";
 import "./App.css";
 
 import Navbar from "./components/Navbar";
-import ProductCard from "./components/ProductCard";
+import ProductGrid from "./components/ProductGrid";
 import Cart from "./components/Cart";
 import Footer from "./components/Footer";
 
+// Sample product data
 const products = [
   {
     id: 1,
@@ -47,11 +48,6 @@ const products = [
 ];
 
 function App() {
-  // Website states
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
-  const [sort, setSort] = useState("default");
-
   // Shopping cart states
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
@@ -107,33 +103,8 @@ function App() {
     0
   );
 
-  // Filter products
-  let filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
-
-    const matchesCategory =
-      category === "All" ||
-      product.category === category;
-
-    return matchesSearch && matchesCategory;
-  });
-
-  // Sort products
-  if (sort === "low") {
-    filteredProducts.sort(
-      (a, b) => a.price - b.price
-    );
-  } else if (sort === "high") {
-    filteredProducts.sort(
-      (a, b) => b.price - a.price
-    );
-  }
-
   return (
     <div className="app">
-
       {/* Navigation */}
       <Navbar
         cartCount={cartCount}
@@ -151,11 +122,9 @@ function App() {
       )}
 
       <main>
-
         {/* Hero Section */}
         <section className="hero" id="home">
           <div className="hero-content">
-
             <p className="tagline">
               YOUR STYLE, YOUR CHOICE
             </p>
@@ -174,7 +143,6 @@ function App() {
             <a href="#products" className="shop-button">
               Explore Products →
             </a>
-
           </div>
 
           <div className="hero-emoji">
@@ -182,112 +150,14 @@ function App() {
           </div>
         </section>
 
-        {/* Products Section */}
-        <section
-          className="products-section"
-          id="products"
-        >
-
-          <div className="section-heading">
-
-            <div>
-              <p className="tagline">
-                OUR COLLECTION
-              </p>
-
-              <h2>Explore Products</h2>
-
-              <p>Find something you'll love.</p>
-            </div>
-
-            <span className="product-count">
-              {filteredProducts.length} Products
-            </span>
-
-          </div>
-
-          {/* Search and Filters */}
-          <div className="filters">
-
-            <input
-              type="text"
-              placeholder="🔍 Search products..."
-              value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
-            />
-
-            <select
-              value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
-            >
-              <option value="All">
-                All Categories
-              </option>
-
-              <option value="Electronics">
-                Electronics
-              </option>
-
-              <option value="Fashion">
-                Fashion
-              </option>
-
-              <option value="Accessories">
-                Accessories
-              </option>
-            </select>
-
-            <select
-              value={sort}
-              onChange={(e) =>
-                setSort(e.target.value)
-              }
-            >
-              <option value="default">
-                Sort By
-              </option>
-
-              <option value="low">
-                Price: Low to High
-              </option>
-
-              <option value="high">
-                Price: High to Low
-              </option>
-            </select>
-
-          </div>
-
-          {/* Product Cards */}
-          <div className="product-grid">
-
-            {filteredProducts.length > 0 ? (
-              filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={addToCart}
-                />
-              ))
-            ) : (
-              <p className="empty-message">
-                No products found. Try another search!
-              </p>
-            )}
-
-          </div>
-
-        </section>
+        {/* Reusable Product Grid */}
+        <ProductGrid
+          products={products}
+          onAddToCart={addToCart}
+        />
 
         {/* About Section */}
-        <section
-          className="about-section"
-          id="about"
-        >
+        <section className="about-section" id="about">
           <h2>Shopping Made Easier.</h2>
 
           <p>
@@ -295,12 +165,10 @@ function App() {
             together in one place.
           </p>
         </section>
-
       </main>
 
       {/* Footer */}
       <Footer />
-
     </div>
   );
 }

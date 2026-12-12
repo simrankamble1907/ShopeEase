@@ -146,9 +146,20 @@ body {
   font-size: 14px;
   outline: none;
 }
-
 .filters input {
   flex: 1;
+  color: #25243a;
+  background-color: #ffffff;
+  caret-color: #7955dc;
+  padding: 13px;
+  border: 1px solid #e3e0eb;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.filters input::placeholder {
+  color: #888888;
+  opacity: 1;
 }
 
 .filters input:focus,
@@ -318,4 +329,22 @@ footer {
   .section-heading h2 {
     font-size: 24px;
   }
+}
+/* Fix search bar and dropdown text visibility */
+.filters input,
+.filters select {
+  color: #25243a;
+  background-color: #ffffff;
+  -webkit-text-fill-color: #25243a;
+}
+
+.filters input::placeholder {
+  color: #777777;
+  -webkit-text-fill-color: #777777;
+  opacity: 1;
+}
+
+.filters select option {
+  color: #25243a;
+  background-color: #ffffff;
 }
